@@ -1,0 +1,60 @@
+dotnet new sln --name SampleOrleans
+
+
+
+
+
+dotnet new console --name Silo0001
+dotnet new console --name Client001
+dotnet new classlib --name Grains0001
+dotnet new classlib --name GrainsInterfaces0001
+dotnet new classlib --name Grains0002
+dotnet new classlib --name GrainsInterfaces0002
+dotnet new console --name Silo0002
+
+dotnet sln add Silo0001
+dotnet sln add Client001
+dotnet sln add Grains0001
+dotnet sln add GrainsInterfaces0001
+dotnet sln add Silo0002
+dotnet sln add Grains0002
+dotnet sln add GrainsInterfaces0002
+
+
+
+dotnet add package Microsoft.Orleans.Server --project Silo0001
+dotnet add package Microsoft.Extensions.Logging.Console --project Silo0001
+dotnet add package Microsoft.Extensions.Hosting --project Silo0001
+
+
+dotnet add package Microsoft.Orleans.Client --project Client001
+dotnet add package Microsoft.Extensions.Logging.Console --project Client001
+dotnet add package Microsoft.Extensions.Hosting --project Client001
+
+dotnet add package Microsoft.Orleans.Sdk --project GrainsInterfaces0001
+
+dotnet add package Microsoft.Orleans.Sdk --project Grains0001
+dotnet add package Microsoft.Extensions.Logging.Abstractions --project Grains0001
+
+
+
+
+dotnet add package Microsoft.Orleans.Server --project Silo0002
+dotnet add package Microsoft.Extensions.Logging.Console --project Silo0002
+dotnet add package Microsoft.Extensions.Hosting --project Silo0002
+
+dotnet add package Microsoft.Orleans.Sdk --project GrainsInterfaces0002
+
+dotnet add package Microsoft.Orleans.Sdk --project Grains0002
+dotnet add package Microsoft.Extensions.Logging.Abstractions --project Grains0002
+
+
+
+
+
+dotnet add reference GrainsInterfaces0001 --project Grains0001
+dotnet add reference Grains0001 --project Silo0001
+dotnet add reference GrainsInterfaces0001 --project Client001
+dotnet add reference GrainsInterfaces0002 --project Client001
+dotnet add reference GrainsInterfaces0002 --project Grains0002
+dotnet add reference Grains0002 --project Silo0002
